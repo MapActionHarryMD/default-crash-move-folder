@@ -344,188 +344,67 @@
         }
       ],
       "renderer" : {
-        "type" : "CIMUniqueValueRenderer",
-        "colorRamp" : {
-          "type" : "CIMMultipartColorRamp",
-          "colorRamps" : [
-            {
-              "type" : "CIMPolarContinuousColorRamp",
-              "colorSpace" : {
-                "type" : "CIMICCColorSpace",
-                "url" : "Default RGB"
-              },
-              "fromColor" : {
-                "type" : "CIMHSVColor",
-                "values" : [
-                  100,
-                  100,
-                  66,
-                  100
-                ]
-              },
-              "toColor" : {
-                "type" : "CIMHSVColor",
-                "values" : [
-                  60,
-                  100,
-                  100,
-                  100
-                ]
-              },
-              "interpolationSpace" : "HSV",
-              "polarDirection" : "Auto"
-            },
-            {
-              "type" : "CIMPolarContinuousColorRamp",
-              "colorSpace" : {
-                "type" : "CIMICCColorSpace",
-                "url" : "Default RGB"
-              },
-              "fromColor" : {
-                "type" : "CIMHSVColor",
-                "values" : [
-                  60,
-                  100,
-                  100,
-                  100
-                ]
-              },
-              "toColor" : {
-                "type" : "CIMHSVColor",
-                "values" : [
-                  0,
-                  100,
-                  100,
-                  100
-                ]
-              },
-              "interpolationSpace" : "HSV",
-              "polarDirection" : "Auto"
-            }
-          ],
-          "weights" : [
-            1,
-            1
-          ]
-        },
-        "defaultLabel" : "<all other values>",
-        "defaultSymbol" : {
+        "type" : "CIMSimpleRenderer",
+        "label" : "Rail",
+        "patch" : "Default",
+        "symbol" : {
           "type" : "CIMSymbolReference",
           "symbol" : {
             "type" : "CIMLineSymbol",
             "symbolLayers" : [
               {
                 "type" : "CIMSolidStroke",
+                "effects" : [
+                  {
+                    "type" : "CIMGeometricEffectDashes",
+                    "dashTemplate" : [
+                      3,
+                      3
+                    ],
+                    "lineDashEnding" : "NoConstraint",
+                    "controlPointEnding" : "NoConstraint"
+                  }
+                ],
                 "enable" : true,
-                "name" : "Level_0",
-                "capStyle" : "Round",
+                "name" : "Level_1",
+                "capStyle" : "Butt",
                 "joinStyle" : "Round",
                 "lineStyle3D" : "Strip",
                 "miterLimit" : 10,
-                "width" : 1,
+                "width" : 0.40000000000000002,
                 "color" : {
                   "type" : "CIMRGBColor",
                   "values" : [
-                    0,
-                    102,
-                    130,
+                    255,
+                    255,
+                    255,
+                    100
+                  ]
+                }
+              },
+              {
+                "type" : "CIMSolidStroke",
+                "enable" : true,
+                "name" : "Level_0",
+                "colorLocked" : true,
+                "capStyle" : "Butt",
+                "joinStyle" : "Miter",
+                "lineStyle3D" : "Strip",
+                "miterLimit" : 10,
+                "width" : 1.5,
+                "color" : {
+                  "type" : "CIMRGBColor",
+                  "values" : [
+                    52,
+                    52,
+                    52,
                     100
                   ]
                 }
               }
             ]
           }
-        },
-        "defaultSymbolPatch" : "Default",
-        "fields" : [
-          "fclass"
-        ],
-        "groups" : [
-          {
-            "type" : "CIMUniqueValueGroup",
-            "classes" : [
-              {
-                "type" : "CIMUniqueValueClass",
-                "label" : "Rail",
-                "patch" : "Default",
-                "symbol" : {
-                  "type" : "CIMSymbolReference",
-                  "symbol" : {
-                    "type" : "CIMLineSymbol",
-                    "symbolLayers" : [
-                      {
-                        "type" : "CIMSolidStroke",
-                        "effects" : [
-                          {
-                            "type" : "CIMGeometricEffectDashes",
-                            "dashTemplate" : [
-                              3,
-                              3
-                            ],
-                            "lineDashEnding" : "NoConstraint",
-                            "controlPointEnding" : "NoConstraint"
-                          }
-                        ],
-                        "enable" : true,
-                        "name" : "Level_1",
-                        "capStyle" : "Butt",
-                        "joinStyle" : "Round",
-                        "lineStyle3D" : "Strip",
-                        "miterLimit" : 10,
-                        "width" : 0.40000000000000002,
-                        "color" : {
-                          "type" : "CIMRGBColor",
-                          "values" : [
-                            255,
-                            255,
-                            255,
-                            100
-                          ]
-                        }
-                      },
-                      {
-                        "type" : "CIMSolidStroke",
-                        "enable" : true,
-                        "name" : "Level_0",
-                        "colorLocked" : true,
-                        "capStyle" : "Butt",
-                        "joinStyle" : "Miter",
-                        "lineStyle3D" : "Strip",
-                        "miterLimit" : 10,
-                        "width" : 1.5,
-                        "color" : {
-                          "type" : "CIMRGBColor",
-                          "values" : [
-                            52,
-                            52,
-                            52,
-                            100
-                          ]
-                        }
-                      }
-                    ]
-                  }
-                },
-                "values" : [
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "narrow_gauge"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "rail"
-                    ]
-                  }
-                ],
-                "visible" : true
-              }
-            ]
-          }
-        ],
-        "polygonSymbolColorTarget" : "Fill"
+        }
       },
       "scaleSymbols" : false,
       "snappable" : true,
