@@ -7,3 +7,4 @@ deploy-to-integration-test.log
 deploy-to-fileserver.log
 *.pyc
 *.horizon
+.ipynb_checkpoints/
