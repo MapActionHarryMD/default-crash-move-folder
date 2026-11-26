@@ -364,7 +364,8 @@
           },
           "useCodedValue" : true,
           "visibility" : true,
-          "iD" : -1
+          "iD" : -1,
+          "whereClause" : "ROMNAM NOT IN ('Bird Island', 'Navassa Island', 'Bassas da India', 'Juan de Nova Island', 'Europa Island')"
         }
       ],
       "labelVisibility" : true,
