@@ -28,7 +28,7 @@
       "serviceLayerID" : -1,
       "refreshRate" : -1,
       "refreshRateUnit" : "esriTimeUnitsSeconds",
-      "blendingMode" : "Alpha",
+      "blendingMode" : "Multiply",
       "allowDrapingOnIntegratedMesh" : true,
       "dataConnection" : {
         "type" : "CIMStandardDataConnection",
@@ -86,7 +86,8 @@
           "polarDirection" : "Auto"
         },
         "colorScheme" : "Black to White (1)",
-        "customStretchMax" : 254,
+        "customStretchMax" : 180,
+        "customStretchMin" : 0,
         "eSRIStretchContrast" : -1.7976931348623157e+308,
         "eSRIStretchMean" : -1.7976931348623157e+308,
         "gammaValue" : 1,
@@ -365,7 +366,7 @@
           },
           {
             "type" : "CIMRasterStretchClass",
-            "label" : "High : 254",
+            "label" : "High : 180",
             "value" : 100
           }
         ],
@@ -638,7 +639,8 @@
           "nsamples" : 17777662,
           "resolution" : 0.99607843137254903
         },
-        "stretchType" : "StandardDeviations",
+        "stretchType" : "MinimumMaximum",
+        "useCustomStretchMinMax" : true,
         "heading" : "Value"
       },
       "attributeTable" : {
