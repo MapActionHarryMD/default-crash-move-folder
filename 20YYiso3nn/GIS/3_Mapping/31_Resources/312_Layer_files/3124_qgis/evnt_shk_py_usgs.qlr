@@ -4,7 +4,7 @@
     <customproperties>
       <Option/>
     </customproperties>
-    <layer-tree-layer id="ShakeIntensity_Polygon_74fd4bf1_7e04_44cf_9c47_d41cc3fb9924" checked="Qt::Checked" legend_split_behavior="0" name="ShakeIntensity_Polygon" expanded="1" patch_size="-1,-1" source="G:/Shared drives/Archive-2019_2023/country-responses/2023/2023-tur-001/GIS/6_Pro_Default_Files/MapActionDefault.gdb|layername=ShakeIntensity_Polygon" providerKey="ogr" legend_exp="">
+    <layer-tree-layer id="ShakeIntensity_Polygon_74fd4bf1_7e04_44cf_9c47_d41cc3fb9924" checked="Qt::Checked" legend_split_behavior="0" name="ShakeIntensity_Polygon" expanded="1" patch_size="-1,-1" source="../../../../2_Active_Data/213_evnt/iso_evnt_shk_py_s3_usgs_pp_mi.shp" providerKey="ogr" legend_exp="">
       <customproperties>
         <Option/>
       </customproperties>
@@ -13,7 +13,7 @@
   <maplayers>
     <maplayer labelsEnabled="0" simplifyLocal="1" wkbType="MultiPolygon" simplifyDrawingTol="1" refreshOnNotifyEnabled="0" geometry="Polygon" refreshOnNotifyMessage="" readOnly="0" simplifyAlgorithm="0" legendPlaceholderImage="" type="vector" simplifyMaxScale="1" styleCategories="AllStyleCategories" hasScaleBasedVisibilityFlag="0" autoRefreshTime="0" maxScale="0" minScale="0" autoRefreshMode="Disabled" simplifyDrawingHints="1" symbologyReferenceScale="-1">
       <id>ShakeIntensity_Polygon_74fd4bf1_7e04_44cf_9c47_d41cc3fb9924</id>
-      <datasource>G:/Shared drives/Archive-2019_2023/country-responses/2023/2023-tur-001/GIS/6_Pro_Default_Files/MapActionDefault.gdb|layername=ShakeIntensity_Polygon</datasource>
+      <datasource>../../../../2_Active_Data/213_evnt/iso_evnt_shk_py_s3_usgs_pp_mi.shp</datasource>
       <layername>ShakeIntensity_Polygon</layername>
       <srs>
         <spatialrefsys nativeFormat="Wkt">
@@ -207,7 +207,7 @@
           </symbol>
         </profileMarkerSymbol>
       </elevation>
-      <renderer-v2 attr="gridcode" enableorderby="0" type="graduatedSymbol" graduatedMethod="GraduatedColor" forceraster="0" symbollevels="0" referencescale="-1">
+      <renderer-v2 attr="PARAMVALUE" enableorderby="0" type="graduatedSymbol" graduatedMethod="GraduatedColor" forceraster="0" symbollevels="0" referencescale="-1">
         <ranges>
           <range render="true" uuid="{b1049a3b-24af-423d-88d2-95921ffe21b6}" upper="1.999900000000000" label="I (Not Felt)" symbol="0" lower="0.000000000000000"/>
           <range render="true" uuid="{e10125e6-07aa-4f79-9da1-b43de97be44c}" upper="3.999900000000000" label="II - III (Weak)" symbol="1" lower="1.999900000000000"/>
@@ -641,7 +641,7 @@
           <column name="OBJECTID" width="-1" type="field" hidden="0"/>
           <column name="Shape" width="-1" type="field" hidden="0"/>
           <column name="Id" width="-1" type="field" hidden="0"/>
-          <column name="gridcode" width="-1" type="field" hidden="0"/>
+          <column name="PARAMVALUE" width="-1" type="field" hidden="0"/>
           <column name="Shape_Length" width="-1" type="field" hidden="0"/>
           <column name="Shape_Area" width="-1" type="field" hidden="0"/>
         </columns>

@@ -95,8 +95,8 @@
           },
           {
             "type" : "CIMFieldDescription",
-            "alias" : "gridcode",
-            "fieldName" : "gridcode",
+            "alias" : "PARAMVALUE",
+            "fieldName" : "PARAMVALUE",
             "numberFormat" : {
               "type" : "CIMNumericFormat",
               "alignmentOption" : "esriAlignRight",
@@ -152,9 +152,9 @@
         },
         "dataConnection" : {
           "type" : "CIMStandardDataConnection",
-          "workspaceConnectionString" : "DATABASE=G:\\Shared drives\\Archive-2019_2023\\country-responses\\2023\\2023-tur-001\\GIS\\6_Pro_Default_Files\\MapActionDefault.gdb",
-          "workspaceFactory" : "FileGDB",
-          "dataset" : "ShakeIntensity_Polygon",
+          "workspaceConnectionString" : "DATABASE=..\\..\\..\\..\\2_Active_Data\\213_evnt",
+          "workspaceFactory" : "Shapefile",
+          "dataset" : "iso_evnt_shk_py_s3_usgs_pp_mi.shp",
           "datasetType" : "esriDTFeatureClass"
         },
         "studyAreaSpatialRel" : "esriSpatialRelUndefined",
@@ -174,7 +174,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               0.99995000000000001
             ]
           }
@@ -192,7 +192,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               2.9998999999999998
             ]
           }
@@ -210,7 +210,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               4.4999000000000002
             ]
           }
@@ -228,7 +228,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               5.4999000000000002
             ]
           }
@@ -246,7 +246,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               6.4999000000000002
             ]
           }
@@ -264,7 +264,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               7.4999000000000002
             ]
           }
@@ -282,7 +282,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               8.4999000000000002
             ]
           }
@@ -300,7 +300,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               9.4999000000000002
             ]
           }
@@ -318,7 +318,7 @@
           "defaultValues" : {
             "type" : "PropertySet",
             "propertySetItems" : [
-              "gridcode",
+              "PARAMVALUE",
               10.99995
             ]
           }
@@ -832,7 +832,7 @@
             ]
           }
         },
-        "field" : "gridcode",
+        "field" : "PARAMVALUE",
         "numberFormat" : {
           "type" : "CIMNumericFormat",
           "alignmentOption" : "esriAlignLeft",
