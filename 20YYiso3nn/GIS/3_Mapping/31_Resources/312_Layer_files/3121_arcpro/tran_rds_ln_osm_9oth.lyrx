@@ -32,7 +32,7 @@
       "featureElevationExpression" : "0",
       "featureTable" : {
         "type" : "CIMFeatureTable",
-        "definitionExpression" : "fclass NOT IN ('motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'road', 'unknown', 'residential', 'track', 'track_grade1', 'track_grade2', 'track_grade3', 'track_grade4', 'track_grade5', 'service', 'construction', 'proposed') OR fclass IS NULL",
+        "definitionExpression" : "fclass NOT IN ('motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'road', 'unknown', 'residential', 'track', 'track_grade1', 'track_grade2', 'track_grade3', 'track_grade4', 'track_grade5', 'service', 'footway', 'path', 'pedestrian', 'steps') OR fclass IS NULL",
         "displayField" : "name",
         "editable" : true,
         "dataConnection" : {
@@ -292,17 +292,6 @@
             "symbolLayers" : [
               {
                 "type" : "CIMSolidStroke",
-                "effects" : [
-                  {
-                    "type" : "CIMGeometricEffectDashes",
-                    "dashTemplate" : [
-                      1,
-                      1
-                    ],
-                    "lineDashEnding" : "NoConstraint",
-                    "controlPointEnding" : "NoConstraint"
-                  }
-                ],
                 "enable" : true,
                 "capStyle" : "Round",
                 "joinStyle" : "Round",

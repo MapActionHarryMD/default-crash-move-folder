@@ -3,15 +3,15 @@
   "version" : "3.1.0",
   "build" : 41833,
   "layers" : [
-    "CIMPATH=main_map/tran_rds_ln_osm_8fut.json"
+    "CIMPATH=main_map/tran_rds_ln_osm_8foo.json"
   ],
   "layerDefinitions" : [
     {
       "type" : "CIMFeatureLayer",
-      "name" : "Road under construction or planned (OSM)",
-      "uRI" : "CIMPATH=main_map/tran_rds_ln_osm_8fut.json",
+      "name" : "Footpath (OSM)",
+      "uRI" : "CIMPATH=main_map/tran_rds_ln_osm_8foo.json",
       "useSourceMetadata" : false,
-      "description" : "tran_rds_ln_osm_8fut",
+      "description" : "tran_rds_ln_osm_8foo",
       "layerElevation" : {
         "type" : "CIMLayerElevationSurface",
         "elevationSurfaceLayerURI" : "CIMPATH=Map/59ba8e66e2c74fc18bbce298c3999970.json"
@@ -32,7 +32,7 @@
       "featureElevationExpression" : "0",
       "featureTable" : {
         "type" : "CIMFeatureTable",
-        "definitionExpression" : "fclass IN ('construction', 'proposed')",
+        "definitionExpression" : "fclass IN ('footway', 'path', 'pedestrian', 'steps')",
         "displayField" : "name",
         "editable" : true,
         "dataConnection" : {
@@ -322,7 +322,7 @@
               {
                 "type" : "CIMUniqueValueClass",
                 "editable" : true,
-                "label" : "Road under construction or planned",
+                "label" : "Footpath",
                 "patch" : "LineHorizontal",
                 "symbol" : {
                   "type" : "CIMSymbolReference",
@@ -336,7 +336,7 @@
                             "type" : "CIMGeometricEffectDashes",
                             "dashTemplate" : [
                               2,
-                              2
+                              1.5
                             ],
                             "lineDashEnding" : "NoConstraint",
                             "controlPointEnding" : "NoConstraint"
@@ -347,7 +347,7 @@
                         "joinStyle" : "Round",
                         "lineStyle3D" : "Strip",
                         "miterLimit" : 10,
-                        "width" : 0.6,
+                        "width" : 0.4,
                         "color" : {
                           "type" : "CIMRGBColor",
                           "values" : [
@@ -365,13 +365,25 @@
                   {
                     "type" : "CIMUniqueValue",
                     "fieldValues" : [
-                      "construction"
+                      "footway"
                     ]
                   },
                   {
                     "type" : "CIMUniqueValue",
                     "fieldValues" : [
-                      "proposed"
+                      "path"
+                    ]
+                  },
+                  {
+                    "type" : "CIMUniqueValue",
+                    "fieldValues" : [
+                      "pedestrian"
+                    ]
+                  },
+                  {
+                    "type" : "CIMUniqueValue",
+                    "fieldValues" : [
+                      "steps"
                     ]
                   }
                 ],
