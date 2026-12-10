@@ -3,19 +3,17 @@
   "version" : "2.8.0",
   "build" : 29751,
   "layers" : [
-    "CIMPATH=main_map/bgd_tran_rds_ln_s1_osm_pp_filtered.xml"
+    "CIMPATH=main_map/tran_rrd_ln_osm.json"
   ],
   "layerDefinitions" : [
     {
       "type" : "CIMFeatureLayer",
-      "name" : "Secondary roads (OSM)",
-      "uRI" : "CIMPATH=main_map/bgd_tran_rds_ln_s1_osm_pp_filtered.xml",
+      "name" : "Railway (OSM)",
+      "uRI" : "CIMPATH=main_map/tran_rrd_ln_osm.json",
       "sourceModifiedTime" : {
-        "type" : "TimeInstant",
-        "start" : 978307200000
+        "type" : "TimeInstant"
       },
-      "useSourceMetadata" : true,
-      "description" : "bgd_tran_rds_ln_s1_osm_pp_filtered",
+      "useSourceMetadata" : false,
       "layerElevation" : {
         "type" : "CIMLayerElevationSurface",
         "mapElevationID" : "bf43c0de88ff4f52b2aff979f431ecce"
@@ -36,59 +34,27 @@
       "featureElevationExpression" : "0",
       "featureTable" : {
         "type" : "CIMFeatureTable",
-        "definitionExpression" : "fclass IN ('secondary', 'secondary_link')",
+        "definitionExpression" : "fclass IN ('rail', 'narrow_gauge')",
         "displayField" : "name",
         "editable" : true,
-        "fieldDescriptions" : [
-          {
-            "type" : "CIMFieldDescription",
-            "alias" : "FID",
-            "fieldName" : "FID",
-            "numberFormat" : {
-              "type" : "CIMNumericFormat",
-              "alignmentOption" : "esriAlignRight",
-              "alignmentWidth" : 0,
-              "roundingOption" : "esriRoundNumberOfDecimals",
-              "roundingValue" : 0
-            },
-            "readOnly" : true,
-            "visible" : true,
-            "searchMode" : "Exact"
-          },
-          {
-            "type" : "CIMFieldDescription",
-            "alias" : "Shape",
-            "fieldName" : "Shape",
-            "visible" : true,
-            "searchMode" : "Exact"
-          },
-          {
-            "type" : "CIMFieldDescription",
-            "alias" : "osm_id",
-            "fieldName" : "osm_id",
-            "visible" : true,
-            "searchMode" : "Exact"
-          },
-          {
-            "type" : "CIMFieldDescription",
-            "alias" : "name",
-            "fieldName" : "name",
-            "visible" : true,
-            "searchMode" : "Exact"
-          },
-          {
-            "type" : "CIMFieldDescription",
-            "alias" : "fclass",
-            "fieldName" : "fclass",
-            "visible" : true,
-            "searchMode" : "Exact"
-          }
-        ],
+        "timeFields" : {
+          "type" : "CIMTimeTableDefinition"
+        },
+        "timeDefinition" : {
+          "type" : "CIMTimeDataDefinition",
+          "hasLiveData" : true
+        },
+        "timeDisplayDefinition" : {
+          "type" : "CIMTimeDisplayDefinition",
+          "timeInterval" : 0,
+          "timeIntervalUnits" : "esriTimeUnitsHours",
+          "timeOffsetUnits" : "esriTimeUnitsYears"
+        },
         "dataConnection" : {
           "type" : "CIMStandardDataConnection",
-          "workspaceConnectionString" : "DATABASE=..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\prepared-country-data\\bangladesh\\GIS\\2_Active_Data\\232_tran",
+          "workspaceConnectionString" : "DATABASE=..\\..\\..\\..\\2_Active_Data\\232_tran",
           "workspaceFactory" : "Shapefile",
-          "dataset" : "bgd_tran_rds_ln_s1_osm_pp_filtered",
+          "dataset" : "iso_tran_rrd_ln_s0_osm_pp_railways.shp",
           "datasetType" : "esriDTFeatureClass"
         },
         "studyAreaSpatialRel" : "esriSpatialRelUndefined",
@@ -97,7 +63,7 @@
       "featureTemplates" : [
         {
           "type" : "CIMFeatureTemplate",
-          "name" : "Primary road",
+          "name" : "Rail",
           "tags" : "Line",
           "toolProgID" : "af2dbf8f-280e-44db-8860-e399d0b30cf1",
           "toolFilter" : [
@@ -111,42 +77,54 @@
             "type" : "PropertySet",
             "propertySetItems" : [
               "fclass",
-              "primary"
-            ]
-          }
-        },
-        {
-          "type" : "CIMFeatureTemplate",
-          "name" : "Secondary road",
-          "tags" : "Line",
-          "toolProgID" : "af2dbf8f-280e-44db-8860-e399d0b30cf1",
-          "toolFilter" : [
-            "09c6f589-a3ce-48ab-81bc-46965c58f264",
-            "28c04532-3daf-4d3d-b7be-a589c9c9a03e",
-            "5664cae4-c7de-432a-9933-9586bc15ed39",
-            "6f0ed2cc-c099-4895-bd7e-beec2f78adbf",
-            "e00209dd-05c5-4424-be62-51581f9f811d"
-          ],
-          "defaultValues" : {
-            "type" : "PropertySet",
-            "propertySetItems" : [
-              "fclass",
-              "secondary"
+              "narrow_gauge"
             ]
           }
         }
       ],
       "htmlPopupEnabled" : true,
+      "htmlPopupFormat" : {
+        "type" : "CIMHtmlPopupFormat",
+        "htmlUseCodedDomainValues" : true,
+        "htmlPresentationStyle" : "TwoColumnTable"
+      },
+      "isFlattened" : true,
       "selectable" : true,
-      "featureCacheType" : "Session",
+      "selectionSymbol" : {
+        "type" : "CIMSymbolReference",
+        "symbol" : {
+          "type" : "CIMLineSymbol",
+          "symbolLayers" : [
+            {
+              "type" : "CIMSolidStroke",
+              "enable" : true,
+              "name" : "Level_0",
+              "capStyle" : "Round",
+              "joinStyle" : "Round",
+              "lineStyle3D" : "Strip",
+              "miterLimit" : 10,
+              "width" : 2,
+              "color" : {
+                "type" : "CIMRGBColor",
+                "values" : [
+                  0,
+                  255,
+                  255,
+                  100
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "featureCacheType" : "None",
       "displayFiltersType" : "ByScale",
       "featureBlendingMode" : "Alpha",
       "labelClasses" : [
         {
           "type" : "CIMLabelClass",
-          "expressionTitle" : "Custom",
-          "expression" : "$feature.name",
-          "expressionEngine" : "Arcade",
+          "expression" : "[disp_scale]",
+          "expressionEngine" : "VBScript",
           "featuresToLabel" : "AllVisibleFeatures",
           "maplexLabelPlacementProperties" : {
             "type" : "CIMMaplexLabelPlacementProperties",
@@ -156,12 +134,12 @@
             "canPlaceLabelOutsidePolygon" : true,
             "canRemoveOverlappingLabel" : true,
             "canStackLabel" : true,
-            "connectionType" : "MinimizeLabels",
+            "connectionType" : "Unambiguous",
             "constrainOffset" : "AboveLine",
             "contourAlignmentType" : "Page",
             "contourLadderType" : "Straight",
             "contourMaximumAngle" : 90,
-            "enableConnection" : true,
+            "enableConnection" : false,
             "featureWeight" : 0,
             "fontHeightReductionLimit" : 4,
             "fontHeightReductionStep" : 0.5,
@@ -195,7 +173,7 @@
             },
             "lineFeatureType" : "General",
             "linePlacementMethod" : "OffsetStraightFromLine",
-            "maximumLabelOverrun" : 16,
+            "maximumLabelOverrun" : 20,
             "maximumLabelOverrunUnit" : "Point",
             "minimumFeatureSizeUnit" : "Map",
             "multiPartOption" : "OneLabelPerFeature",
@@ -204,7 +182,7 @@
               "placementMethod" : "BestPositionAlongLine",
               "labelAnchorPoint" : "CenterOfLabel",
               "distanceUnit" : "Map",
-              "useLineDirection" : true
+              "useLineDirection" : false
             },
             "pointExternalZonePriorities" : {
               "type" : "CIMMaplexExternalZonePriorities",
@@ -240,7 +218,7 @@
             "primaryOffset" : 1,
             "primaryOffsetUnit" : "Point",
             "removeExtraWhiteSpace" : true,
-            "repetitionIntervalUnit" : "Point",
+            "repetitionIntervalUnit" : "Map",
             "rotationProperties" : {
               "type" : "CIMMaplexRotationProperties",
               "rotationType" : "Arithmetic",
@@ -259,11 +237,10 @@
             "truncationMarkerCharacter" : ".",
             "truncationMinimumLength" : 1,
             "truncationPreferredCharacters" : "aeiou",
-            "truncationExcludedCharacters" : "0123456789",
             "polygonAnchorPointPerimeterInsetUnit" : "Point"
           },
-          "name" : "Class 1",
-          "priority" : -1,
+          "name" : "Default",
+          "priority" : 14,
           "standardLabelPlacementProperties" : {
             "type" : "CIMStandardLabelPlacementProperties",
             "featureType" : "Line",
@@ -308,21 +285,33 @@
             "symbol" : {
               "type" : "CIMTextSymbol",
               "blockProgression" : "TTB",
+              "compatibilityMode" : true,
               "depth3D" : 1,
+              "drawSoftHyphen" : true,
               "extrapolateBaselines" : true,
+              "flipAngle" : 90,
               "fontEffects" : "Normal",
               "fontEncoding" : "Unicode",
-              "fontFamilyName" : "Tahoma",
+              "fontFamilyName" : "Arial",
               "fontStyleName" : "Regular",
               "fontType" : "Unspecified",
               "haloSize" : 1,
-              "height" : 10,
+              "height" : 8,
               "hinting" : "Default",
-              "horizontalAlignment" : "Left",
+              "horizontalAlignment" : "Center",
               "kerning" : true,
               "letterWidth" : 100,
               "ligatures" : true,
               "lineGapType" : "ExtraLeading",
+              "shadowColor" : {
+                "type" : "CIMRGBColor",
+                "values" : [
+                  0,
+                  0,
+                  0,
+                  100
+                ]
+              },
               "symbol" : {
                 "type" : "CIMPolygonSymbol",
                 "symbolLayers" : [
@@ -355,113 +344,83 @@
         }
       ],
       "renderer" : {
-        "type" : "CIMUniqueValueRenderer",
-        "colorRamp" : {
-          "type" : "CIMRandomHSVColorRamp",
-          "colorSpace" : {
-            "type" : "CIMICCColorSpace",
-            "url" : "Default RGB"
-          },
-          "maxH" : 360,
-          "minS" : 15,
-          "maxS" : 30,
-          "minV" : 99,
-          "maxV" : 100,
-          "minAlpha" : 100,
-          "maxAlpha" : 100
-        },
-        "defaultLabel" : "<all other values>",
-        "defaultSymbol" : {
+        "type" : "CIMSimpleRenderer",
+        "label" : "Rail",
+        "patch" : "Default",
+        "symbol" : {
           "type" : "CIMSymbolReference",
           "symbol" : {
             "type" : "CIMLineSymbol",
             "symbolLayers" : [
               {
                 "type" : "CIMSolidStroke",
+                "effects" : [
+                  {
+                    "type" : "CIMGeometricEffectDashes",
+                    "dashTemplate" : [
+                      3,
+                      3
+                    ],
+                    "lineDashEnding" : "NoConstraint",
+                    "controlPointEnding" : "NoConstraint"
+                  }
+                ],
                 "enable" : true,
-                "capStyle" : "Round",
+                "name" : "Level_1",
+                "capStyle" : "Butt",
                 "joinStyle" : "Round",
                 "lineStyle3D" : "Strip",
                 "miterLimit" : 10,
-                "width" : 1,
+                "width" : 0.40000000000000002,
                 "color" : {
                   "type" : "CIMRGBColor",
                   "values" : [
-                    130,
-                    130,
-                    130,
+                    255,
+                    255,
+                    255,
+                    100
+                  ]
+                }
+              },
+              {
+                "type" : "CIMSolidStroke",
+                "enable" : true,
+                "name" : "Level_0",
+                "colorLocked" : true,
+                "capStyle" : "Butt",
+                "joinStyle" : "Miter",
+                "lineStyle3D" : "Strip",
+                "miterLimit" : 10,
+                "width" : 1.5,
+                "color" : {
+                  "type" : "CIMRGBColor",
+                  "values" : [
+                    52,
+                    52,
+                    52,
                     100
                   ]
                 }
               }
             ]
           }
-        },
-        "defaultSymbolPatch" : "Default",
-        "fields" : [
-          "fclass"
-        ],
-        "groups" : [
-          {
-            "type" : "CIMUniqueValueGroup",
-            "classes" : [
-              {
-                "type" : "CIMUniqueValueClass",
-                "editable" : true,
-                "label" : "Secondary road",
-                "patch" : "LineHorizontal",
-                "symbol" : {
-                  "type" : "CIMSymbolReference",
-                  "symbol" : {
-                    "type" : "CIMLineSymbol",
-                    "symbolLayers" : [
-                      {
-                        "type" : "CIMSolidStroke",
-                        "enable" : true,
-                        "capStyle" : "Butt",
-                        "joinStyle" : "Round",
-                        "lineStyle3D" : "Strip",
-                        "miterLimit" : 10,
-                        "width" : 1,
-                        "color" : {
-                          "type" : "CIMRGBColor",
-                          "values" : [
-                            255,
-                            170,
-                            0,
-                            100
-                          ]
-                        }
-                      }
-                    ]
-                  }
-                },
-                "values" : [
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "secondary"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "secondary_link"
-                    ]
-                  }
-                ],
-                "visible" : true
-              }
-            ],
-            "heading" : "Roads"
-          }
-        ],
-        "polygonSymbolColorTarget" : "Fill"
+        }
       },
-      "scaleSymbols" : true,
+      "scaleSymbols" : false,
       "snappable" : true,
       "symbolLayerDrawing" : {
-        "type" : "CIMSymbolLayerDrawing"
+        "type" : "CIMSymbolLayerDrawing",
+        "symbolLayers" : [
+          {
+            "type" : "CIMSymbolLayerIdentifier",
+            "symbolLayerName" : "Level_1"
+          },
+          {
+            "type" : "CIMSymbolLayerIdentifier",
+            "symbolLayerName" : "Level_0"
+          }
+        ],
+        "useSymbolLayerDrawing" : true
       }
     }
   ],

@@ -1,25 +1,20 @@
 {
   "type" : "CIMLayerDocument",
-  "version" : "2.8.0",
-  "build" : 29751,
+  "version" : "3.1.0",
+  "build" : 41833,
   "layers" : [
-    "CIMPATH=map/ne_10m_roads.xml"
+    "CIMPATH=main_map/tran_rds_ln_osm_8fut.json"
   ],
   "layerDefinitions" : [
     {
       "type" : "CIMFeatureLayer",
-      "name" : "Roads - Natural Earth",
-      "uRI" : "CIMPATH=map/ne_10m_roads.xml",
-      "sourceModifiedTime" : {
-        "type" : "TimeInstant",
-        "start" : 978307200000
-      },
-      "metadataURI" : "CIMPATH=Metadata/af6c8732ce4f18c14be809bc224da450.xml",
-      "useSourceMetadata" : true,
-      "description" : "ne_10m_roads",
+      "name" : "Road under construction or planned (OSM)",
+      "uRI" : "CIMPATH=main_map/tran_rds_ln_osm_8fut.json",
+      "useSourceMetadata" : false,
+      "description" : "tran_rds_ln_osm_8fut",
       "layerElevation" : {
         "type" : "CIMLayerElevationSurface",
-        "mapElevationID" : "{453612E0-4A2C-4940-904D-6C6769EF7E13}"
+        "elevationSurfaceLayerURI" : "CIMPATH=Map/59ba8e66e2c74fc18bbce298c3999970.json"
       },
       "expanded" : true,
       "layerType" : "Operational",
@@ -37,22 +32,14 @@
       "featureElevationExpression" : "0",
       "featureTable" : {
         "type" : "CIMFeatureTable",
-        "definitionExpression" : "featurecla = 'Road'",
-        "definitionExpressionName" : "Query 1",
-        "definitionFilterChoices" : [
-          {
-            "type" : "CIMDefinitionFilter",
-            "name" : "Query 1",
-            "definitionExpression" : "featurecla = 'Road'"
-          }
-        ],
+        "definitionExpression" : "fclass IN ('construction', 'proposed')",
         "displayField" : "name",
         "editable" : true,
         "dataConnection" : {
           "type" : "CIMStandardDataConnection",
-          "workspaceConnectionString" : "DATABASE=..\\..\\..\\..\\..\\..\\..\\..\\prepared-global-data\\1_Original\\01_Natural_Earth\\10m_cultural",
+          "workspaceConnectionString" : "DATABASE=..\\..\\..\\..\\2_Active_Data\\232_tran",
           "workspaceFactory" : "Shapefile",
-          "dataset" : "ne_10m_roads.shp",
+          "dataset" : "iso_tran_rds_ln_s0_osm_pp_roads.shp",
           "datasetType" : "esriDTFeatureClass"
         },
         "studyAreaSpatialRel" : "esriSpatialRelUndefined",
@@ -78,6 +65,7 @@
             "canPlaceLabelOutsidePolygon" : true,
             "canRemoveOverlappingLabel" : true,
             "canStackLabel" : true,
+            "centerLabelAnchorType" : "Symbol",
             "connectionType" : "MinimizeLabels",
             "constrainOffset" : "AboveLine",
             "contourAlignmentType" : "Page",
@@ -161,6 +149,7 @@
             "polygonPlacementMethod" : "CurvedInPolygon",
             "primaryOffset" : 1,
             "primaryOffsetUnit" : "Point",
+            "removeAmbiguousLabels" : "All",
             "removeExtraWhiteSpace" : true,
             "repetitionIntervalUnit" : "Point",
             "rotationProperties" : {
@@ -169,6 +158,7 @@
               "alignmentType" : "Straight"
             },
             "secondaryOffset" : 100,
+            "secondaryOffsetUnit" : "Percentage",
             "strategyPriorities" : {
               "type" : "CIMMaplexStrategyPriorities",
               "stacking" : 1,
@@ -261,7 +251,8 @@
                       ]
                     }
                   }
-                ]
+                ],
+                "angleAlignment" : "Map"
               },
               "textCase" : "Normal",
               "textDirection" : "LTR",
@@ -278,6 +269,7 @@
       ],
       "renderer" : {
         "type" : "CIMUniqueValueRenderer",
+        "sampleSize" : 10000,
         "colorRamp" : {
           "type" : "CIMRandomHSVColorRamp",
           "colorSpace" : {
@@ -321,7 +313,7 @@
         },
         "defaultSymbolPatch" : "Default",
         "fields" : [
-          "type"
+          "fclass"
         ],
         "groups" : [
           {
@@ -330,7 +322,7 @@
               {
                 "type" : "CIMUniqueValueClass",
                 "editable" : true,
-                "label" : "Primary road",
+                "label" : "Road under construction or planned",
                 "patch" : "LineHorizontal",
                 "symbol" : {
                   "type" : "CIMSymbolReference",
@@ -339,18 +331,29 @@
                     "symbolLayers" : [
                       {
                         "type" : "CIMSolidStroke",
+                        "effects" : [
+                          {
+                            "type" : "CIMGeometricEffectDashes",
+                            "dashTemplate" : [
+                              2,
+                              2
+                            ],
+                            "lineDashEnding" : "NoConstraint",
+                            "controlPointEnding" : "NoConstraint"
+                          }
+                        ],
                         "enable" : true,
-                        "capStyle" : "Butt",
+                        "capStyle" : "Round",
                         "joinStyle" : "Round",
                         "lineStyle3D" : "Strip",
                         "miterLimit" : 10,
-                        "width" : 1.6000000000000001,
+                        "width" : 0.6,
                         "color" : {
                           "type" : "CIMRGBColor",
                           "values" : [
-                            250,
-                            52,
-                            17,
+                            130,
+                            130,
+                            130,
                             100
                           ]
                         }
@@ -362,72 +365,13 @@
                   {
                     "type" : "CIMUniqueValue",
                     "fieldValues" : [
-                      "Bypass"
+                      "construction"
                     ]
                   },
                   {
                     "type" : "CIMUniqueValue",
                     "fieldValues" : [
-                      "Major Highway"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "Secondary Highway"
-                    ]
-                  }
-                ],
-                "visible" : true
-              },
-              {
-                "type" : "CIMUniqueValueClass",
-                "editable" : true,
-                "label" : "Secondary road",
-                "patch" : "LineHorizontal",
-                "symbol" : {
-                  "type" : "CIMSymbolReference",
-                  "symbol" : {
-                    "type" : "CIMLineSymbol",
-                    "symbolLayers" : [
-                      {
-                        "type" : "CIMSolidStroke",
-                        "enable" : true,
-                        "capStyle" : "Butt",
-                        "joinStyle" : "Round",
-                        "lineStyle3D" : "Strip",
-                        "miterLimit" : 10,
-                        "width" : 1,
-                        "color" : {
-                          "type" : "CIMRGBColor",
-                          "values" : [
-                            255,
-                            170,
-                            0,
-                            100
-                          ]
-                        }
-                      }
-                    ]
-                  }
-                },
-                "values" : [
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "Beltway"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "Road"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "Unknown"
+                      "proposed"
                     ]
                   }
                 ],
@@ -444,34 +388,6 @@
       "symbolLayerDrawing" : {
         "type" : "CIMSymbolLayerDrawing"
       }
-    }
-  ],
-  "binaryReferences" : [
-    {
-      "type" : "CIMBinaryReference",
-      "uRI" : "CIMPATH=Metadata/af6c8732ce4f18c14be809bc224da450.xml",
-      "data" : "<?xml version=\"1.0\"?>\r\n<metadata xml:lang=\"en\"><Esri><CreaDate>20220805</CreaDate><CreaTime>12155500</CreaTime><ArcGISFormat>1.0</ArcGISFormat><SyncOnce>TRUE</SyncOnce></Esri></metadata>\r\n"
-    }
-  ],
-  "elevationSurfaces" : [
-    {
-      "type" : "CIMMapElevationSurface",
-      "elevationMode" : "BaseGlobeSurface",
-      "name" : "Ground",
-      "verticalExaggeration" : 1,
-      "mapElevationID" : "{453612E0-4A2C-4940-904D-6C6769EF7E13}",
-      "color" : {
-        "type" : "CIMRGBColor",
-        "values" : [
-          255,
-          255,
-          255,
-          100
-        ]
-      },
-      "surfaceTINShadingMode" : "Smooth",
-      "visibility" : true,
-      "expanded" : true
     }
   ],
   "rGBColorProfile" : "sRGB IEC61966-2.1",

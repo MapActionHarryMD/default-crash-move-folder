@@ -3,27 +3,21 @@
   "version" : "3.1.0",
   "build" : 41833,
   "layers" : [
-    "CIMPATH=webmap_setup/main_road.json"
+    "CIMPATH=main_map/tran_rds_ln_osm_1prm.json"
   ],
   "layerDefinitions" : [
     {
       "type" : "CIMFeatureLayer",
-      "name" : "Primary and Secondary roads - OSM",
-      "uRI" : "CIMPATH=webmap_setup/main_road.json",
-      "sourceModifiedTime" : {
-        "type" : "TimeInstant",
-        "start" : 978307200000
-      },
-      "metadataURI" : "CIMPATH=Metadata/6bb3e965798084895fd95b5fb2076f5c.xml",
+      "name" : "Primary road (OSM)",
+      "uRI" : "CIMPATH=main_map/tran_rds_ln_osm_1prm.json",
       "useSourceMetadata" : false,
-      "description" : "esp_tran_rds_ln_s0_osm_pp_roads_valencia",
+      "description" : "tran_rds_ln_osm_1prm",
       "layerElevation" : {
         "type" : "CIMLayerElevationSurface",
         "elevationSurfaceLayerURI" : "CIMPATH=Map/59ba8e66e2c74fc18bbce298c3999970.json"
       },
       "expanded" : true,
       "layerType" : "Operational",
-      "maxScale" : 24000,
       "showLegends" : true,
       "visibility" : true,
       "displayCacheType" : "Permanent",
@@ -38,22 +32,14 @@
       "featureElevationExpression" : "0",
       "featureTable" : {
         "type" : "CIMFeatureTable",
-        "definitionExpression" : "fclass IN ('motorway', 'motorway_link', 'primary_link', 'primary', 'secondary', 'secondary_link', 'trunk', 'trunk_link', 'tertiary', 'tertiary_link')",
-        "definitionExpressionName" : "Query 1",
-        "definitionFilterChoices" : [
-          {
-            "type" : "CIMDefinitionFilter",
-            "name" : "Query 1",
-            "definitionExpression" : "fclass IN ('motorway', 'motorway_link', 'primary_link', 'primary', 'secondary', 'secondary_link', 'trunk', 'trunk_link', 'tertiary', 'tertiary_link')"
-          }
-        ],
+        "definitionExpression" : "fclass IN ('primary', 'primary_link')",
         "displayField" : "name",
         "editable" : true,
         "dataConnection" : {
           "type" : "CIMStandardDataConnection",
-          "workspaceConnectionString" : "DATABASE=..\\..\\..\\..\\..\\..\\prepared_chl_wck\\GIS\\2_Active_Data\\232_tran",
+          "workspaceConnectionString" : "DATABASE=..\\..\\..\\..\\2_Active_Data\\232_tran",
           "workspaceFactory" : "Shapefile",
-          "dataset" : "chl_tran_rds_ln_s0_osm_pp_roads.shp",
+          "dataset" : "iso_tran_rds_ln_s0_osm_pp_roads.shp",
           "datasetType" : "esriDTFeatureClass"
         },
         "studyAreaSpatialRel" : "esriSpatialRelUndefined",
@@ -336,66 +322,7 @@
               {
                 "type" : "CIMUniqueValueClass",
                 "editable" : true,
-                "label" : "Principal",
-                "patch" : "LineHorizontal",
-                "symbol" : {
-                  "type" : "CIMSymbolReference",
-                  "symbol" : {
-                    "type" : "CIMLineSymbol",
-                    "symbolLayers" : [
-                      {
-                        "type" : "CIMSolidStroke",
-                        "enable" : true,
-                        "capStyle" : "Butt",
-                        "joinStyle" : "Round",
-                        "lineStyle3D" : "Strip",
-                        "miterLimit" : 10,
-                        "width" : 2,
-                        "color" : {
-                          "type" : "CIMRGBColor",
-                          "values" : [
-                            250,
-                            52,
-                            17,
-                            100
-                          ]
-                        }
-                      }
-                    ]
-                  }
-                },
-                "values" : [
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "trunk"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "trunk_link"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "motorway"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "motorway_link"
-                    ]
-                  }
-                ],
-                "visible" : true
-              },
-              {
-                "type" : "CIMUniqueValueClass",
-                "editable" : true,
-                "label" : "Primer orden",
+                "label" : "Primary road",
                 "patch" : "LineHorizontal",
                 "symbol" : {
                   "type" : "CIMSymbolReference",
@@ -438,103 +365,9 @@
                   }
                 ],
                 "visible" : true
-              },
-              {
-                "type" : "CIMUniqueValueClass",
-                "editable" : true,
-                "label" : "Segundo orden",
-                "patch" : "LineHorizontal",
-                "symbol" : {
-                  "type" : "CIMSymbolReference",
-                  "symbol" : {
-                    "type" : "CIMLineSymbol",
-                    "symbolLayers" : [
-                      {
-                        "type" : "CIMSolidStroke",
-                        "enable" : true,
-                        "capStyle" : "Butt",
-                        "joinStyle" : "Round",
-                        "lineStyle3D" : "Strip",
-                        "miterLimit" : 10,
-                        "width" : 1,
-                        "color" : {
-                          "type" : "CIMRGBColor",
-                          "values" : [
-                            255,
-                            170,
-                            0,
-                            100
-                          ]
-                        }
-                      }
-                    ]
-                  }
-                },
-                "values" : [
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "secondary"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "secondary_link"
-                    ]
-                  }
-                ],
-                "visible" : true
-              },
-              {
-                "type" : "CIMUniqueValueClass",
-                "editable" : true,
-                "label" : "Tercer orden",
-                "patch" : "LineHorizontal",
-                "symbol" : {
-                  "type" : "CIMSymbolReference",
-                  "symbol" : {
-                    "type" : "CIMLineSymbol",
-                    "symbolLayers" : [
-                      {
-                        "type" : "CIMSolidStroke",
-                        "enable" : true,
-                        "capStyle" : "Round",
-                        "joinStyle" : "Round",
-                        "lineStyle3D" : "Strip",
-                        "miterLimit" : 10,
-                        "width" : 0.59999999999999998,
-                        "color" : {
-                          "type" : "CIMRGBColor",
-                          "values" : [
-                            130,
-                            130,
-                            130,
-                            100
-                          ]
-                        }
-                      }
-                    ]
-                  }
-                },
-                "values" : [
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "tertiary_link"
-                    ]
-                  },
-                  {
-                    "type" : "CIMUniqueValue",
-                    "fieldValues" : [
-                      "tertiary"
-                    ]
-                  }
-                ],
-                "visible" : true
               }
             ],
-            "heading" : "Red de transporte viario "
+            "heading" : "Roads"
           }
         ],
         "polygonSymbolColorTarget" : "Fill"
@@ -546,46 +379,6 @@
       }
     }
   ],
-  "binaryReferences" : [
-    {
-      "type" : "CIMBinaryReference",
-      "uRI" : "CIMPATH=Metadata/6bb3e965798084895fd95b5fb2076f5c.xml",
-      "data" : "<?xml version=\"1.0\"?>\r\n<metadata xml:lang=\"en\"><Esri><CreaDate>20241031</CreaDate><CreaTime>09231000</CreaTime><ArcGISFormat>1.0</ArcGISFormat><SyncOnce>TRUE</SyncOnce></Esri><dataIdInfo><idCitation><resTitle>CHILE: Roads</resTitle></idCitation><idAbs>&lt;DIV STYLE=\"text-align:Left;font-size:12pt\"&gt;&lt;DIV&gt;&lt;DIV&gt;&lt;P&gt;&lt;SPAN&gt;The data represents the roads of Chile&lt;/SPAN&gt;&lt;/P&gt;&lt;P&gt;&lt;SPAN&gt;Motorway; Trunk; Primary; Secondary; Tertiary&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;&lt;/DIV&gt;&lt;/DIV&gt;</idAbs><idCredit>OpenStreetMap® is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). </idCredit><idPurp>Major Roads of Chile</idPurp><resConst><Consts><useLimit></useLimit></Consts></resConst><searchKeys><keyword>Major Roads</keyword></searchKeys></dataIdInfo></metadata>\r\n"
-    }
-  ],
   "rGBColorProfile" : "sRGB IEC61966-2.1",
-  "cMYKColorProfile" : "U.S. Web Coated (SWOP) v2",
-  "elevationSurfaceLayerDefinitions" : [
-    {
-      "type" : "CIMElevationSurfaceLayer",
-      "name" : "Ground",
-      "uRI" : "CIMPATH=Map/59ba8e66e2c74fc18bbce298c3999970.json",
-      "useSourceMetadata" : true,
-      "description" : "Ground",
-      "expanded" : true,
-      "layerType" : "Operational",
-      "showLegends" : false,
-      "visibility" : true,
-      "displayCacheType" : "Permanent",
-      "maxDisplayCacheAge" : 5,
-      "showPopups" : true,
-      "serviceLayerID" : -1,
-      "refreshRate" : -1,
-      "refreshRateUnit" : "esriTimeUnitsSeconds",
-      "blendingMode" : "Alpha",
-      "allowDrapingOnIntegratedMesh" : true,
-      "elevationMode" : "BaseGlobeSurface",
-      "verticalExaggeration" : 1,
-      "color" : {
-        "type" : "CIMRGBColor",
-        "values" : [
-          255,
-          255,
-          255,
-          100
-        ]
-      },
-      "surfaceTINShadingMode" : "Smooth"
-    }
-  ]
+  "cMYKColorProfile" : "U.S. Web Coated (SWOP) v2"
 }
